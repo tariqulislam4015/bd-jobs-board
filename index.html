@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>চাকরির খবর বাংলাদেশ – ডেইলি জব বোর্ড</title>
+<meta name="claude:search" content="Bangla job board for Bangladesh with tabs for government, bank, private, NGO and education jobs. Shows deadline countdown, salary, start date and requirements, with search, filters, bookmarks and a form to add circulars. Includes a directory of job sources like BDJobs, Teletalk, BPSC, Biddabari, Facebook and YouTube.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#5b6570;--bd:#dde1e6;--pr:#0a7a4b;--pr2:#e3f4ec;--wn:#b45309;--dg:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1a1f25;--tx:#e8ebee;--mu:#9aa5b0;--bd:#2c333b;--pr:#3ecf8e;--pr2:#14291f;--wn:#f5a524;--dg:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111418;--card:#1a1f25;--tx:#e8ebee;--mu:#9aa5b0;--bd:#2c333b;--pr:#3ecf8e;--pr2:#14291f;--wn:#f5a524;--dg:#f87171;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Bengali","Hind Siliguri",Kalpurush,system-ui,sans-serif;line-height:1.55}
+.w{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:0}.sub{color:var(--mu);margin:2px 0 14px;font-size:.9rem}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.tab{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:99px;cursor:pointer;white-space:nowrap;font:inherit;font-size:.9rem}
+.tab.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+input,select,textarea{font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;max-width:100%}
+.bar input{flex:1;min-width:180px}
+button.b{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.p{background:var(--pr);color:#fff;border-color:var(--pr)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.c h3{margin:0;font-size:1.02rem}.org{color:var(--mu);font-size:.88rem}
+.tag{display:inline-block;background:var(--pr2);color:var(--pr);border-radius:6px;padding:1px 8px;font-size:.75rem}
+.tag.s{background:transparent;border:1px dashed var(--bd);color:var(--mu)}
+.row{font-size:.88rem}.row b{color:var(--mu);font-weight:500}
+.dl{font-weight:600;font-size:.88rem}.ok{color:var(--pr)}.soon{color:var(--wn)}.end{color:var(--dg)}
+.act{display:flex;gap:6px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+a{color:var(--pr)}
+.src{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.src a{display:block;border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:9px 12px;text-decoration:none;color:var(--tx);font-size:.9rem}
+.src a small{display:block;color:var(--mu)}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:14px 0}
+summary{cursor:pointer;font-weight:600}
+.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px}
+.f textarea{grid-column:1/-1}
+.note{font-size:.82rem;color:var(--mu);margin-top:16px}
+.empty{padding:30px;text-align:center;color:var(--mu)}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🇧🇩 চাকরির খবর বাংলাদেশ</h1>
+<p class="sub">সরকারি, ব্যাংক, বেসরকারি, এনজিও ও শিক্ষা – এক জায়গায় দৈনিক চেক করুন। <span id="today"></span> <span id="upd"></span></p>
+
+<div class="tabs" id="tabs"></div>
+<div class="bar">
+<input id="q" placeholder="খুঁজুন: পদ, প্রতিষ্ঠান, যোগ্যতা…">
+<select id="sort"><option value="dl">শেষ তারিখ (কাছের আগে)</option><option value="new">নতুন আগে</option><option value="pay">বেতন (বেশি আগে)</option></select>
+<button class="b" id="hideEnd">মেয়াদোত্তীর্ণ লুকান: চালু</button>
+</div>
+<div class="grid" id="list"></div>
+
+<details>
+<summary>＋ নতুন সার্কুলার যোগ করুন (এই ব্রাউজারে সংরক্ষিত থাকবে)</summary>
+<div class="f">
+<input id="f_t" placeholder="পদের নাম">
+<input id="f_o" placeholder="প্রতিষ্ঠান">
+<select id="f_c"></select>
+<input id="f_p" placeholder="বেতন/স্কেল (যেমন: ২২,০০০–৫৩,০০০)">
+<input id="f_pn" type="number" placeholder="বেতন (সংখ্যা, সর্টের জন্য)">
+<label>শুরুর তারিখ <input id="f_s" type="date"></label>
+<label>শেষ তারিখ <input id="f_d" type="date"></label>
+<input id="f_l" placeholder="আবেদনের লিংক (https://…)">
+<textarea id="f_r" rows="2" placeholder="যোগ্যতা / শর্ত"></textarea>
+</div>
+<p><button class="b p" id="add">যোগ করুন</button></p>
+</details>
+
+<h2 style="font-size:1.15rem">🔎 তথ্যের উৎস (প্রতিদিন যেখানে দেখবেন)</h2>
+<div class="src" id="src"></div>
+
+<p class="note">⚠️ তথ্য প্রতিদিন স্বয়ংক্রিয়ভাবে সংগ্রহ করা হয় (AI দিয়ে নিষ্কাশন), তাই ভুল হতে পারে। আবেদনের আগে অবশ্যই অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।</p>
+</div>
+
+<script>
+var CATS=[["all","সব"],["govt","সরকারি"],["bank","ব্যাংক"],["private","বেসরকারি"],["ngo","এনজিও"],["edu","শিক্ষা"],["def","প্রতিরক্ষা"],["saved","★ সংরক্ষিত"]];
+var NAMES={};CATS.forEach(function(c){NAMES[c[0]]=c[1]});
+function iso(n){var d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+var JOBS=[];
+var SOURCES=[
+["BDJobs","বেসরকারি ও সরকারি – সবচেয়ে বড়","https://bdjobs.com"],
+["Teletalk (সরকারি আবেদন)","সরকারি চাকরির অনলাইন আবেদন","https://alljobs.teletalk.com.bd"],
+["BPSC","বিসিএস ও পিএসসি বিজ্ঞপ্তি","https://bpsc.gov.bd"],
+["প্রাথমিক শিক্ষা অধিদপ্তর","শিক্ষক নিয়োগ","https://dpe.gov.bd"],
+["বাংলাদেশ ব্যাংক","ব্যাংক নিয়োগ","https://www.bb.org.bd"],
+["Chakri.com","চাকরির তালিকা","https://www.chakri.com"],
+["Biddabari","সরকারি চাকরির প্রস্তুতি ও সার্কুলার","https://www.biddabari.com"],
+["Facebook সার্চ","জব গ্রুপ ও পেজ","https://www.facebook.com/search/groups/?q=bd%20job%20circular"],
+["YouTube সার্চ","জব সার্কুলার ভিডিও","https://www.youtube.com/results?search_query=bd+job+circular+today"],
+["Google News","আজকের চাকরির খবর","https://news.google.com/search?q=%E0%A6%9A%E0%A6%BE%E0%A6%95%E0%A6%B0%E0%A6%BF%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%B0"]];
+var cur="all",hide=true,mine=[],saved={};
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+mine=ld("bdj_mine",[]);saved=ld("bdj_saved",{});
+function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+function days(d){if(!d)return null;var a=new Date(d+"T23:59:59"),b=new Date();return Math.ceil((a-b)/864e5)}
+function esc(s){return String(s==null?"":s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function safe(u){return /^https?:\/\//i.test(u)?u:""}
+function render(){
+ var q=document.getElementById("q").value.trim().toLowerCase(),so=document.getElementById("sort").value;
+ var all=mine.concat(JOBS).filter(function(j){
+  if(cur==="saved"&&!saved[j.id])return false;
+  if(cur!=="all"&&cur!=="saved"&&j.c!==cur)return false;
+  var dd=days(j.d);if(hide&&dd!==null&&dd<0)return false;
+  return !q||(j.t+j.o+j.r).toLowerCase().indexOf(q)>-1});
+ all.sort(function(a,b){if(so==="pay")return (b.pn||0)-(a.pn||0);if(so==="new")return (b.n||0)-(a.n||0);return (days(a.d)==null?999:days(a.d))-(days(b.d)==null?999:days(b.d))});
+ var h=all.map(function(j){
+  var dd=days(j.d),cl="ok",tx="শেষ তারিখ নেই";
+  if(dd!==null){if(dd<0){cl="end";tx="মেয়াদ শেষ"}else if(dd<=3){cl="soon";tx="⏰ আর "+bn(dd)+" দিন বাকি"}else{tx="আর "+bn(dd)+" দিন বাকি"}}
+  var lk=safe(j.l);
+  return '<div class="c"><div><span class="tag">'+esc(NAMES[j.c])+'</span> '+''+'</div><h3>'+esc(j.t)+'</h3><div class="org">'+esc(j.o)+'</div>'+
+  '<div class="row"><b>বেতন:</b> '+esc(j.p||"উল্লেখ নেই")+'</div>'+
+  '<div class="row"><b>শুরু:</b> '+esc(j.s||"—")+' &nbsp; <b>শেষ:</b> '+esc(j.d||"—")+'</div>'+
+  '<div class="dl '+cl+'">'+tx+'</div>'+
+  '<div class="row"><b>যোগ্যতা:</b> '+esc(j.r||"—")+'</div>'+
+  '<div class="act">'+(lk?'<a class="b p" style="text-decoration:none;color:#fff;padding:7px 12px;border-radius:8px;background:var(--pr)" href="'+esc(lk)+'" target="_blank" rel="noopener">আবেদন / বিজ্ঞপ্তি</a>':'')+
+  '<button class="b" data-s="'+esc(j.id)+'">'+(saved[j.id]?'★ সংরক্ষিত':'☆ সংরক্ষণ')+'</button>'+
+  (j.id.charAt(0)!=='m'?'':'<button class="b" data-x="'+esc(j.id)+'">মুছুন</button>')+'</div></div>'}).join("");
+ document.getElementById("list").innerHTML=h||'<div class="empty">কোনো চাকরি পাওয়া যায়নি।</div>';
+}
+document.getElementById("today").textContent="আজ: "+new Date().toLocaleDateString("bn-BD",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+var tb=document.getElementById("tabs"),fc=document.getElementById("f_c");
+CATS.forEach(function(c){var b=document.createElement("button");b.className="tab"+(c[0]==="all"?" on":"");b.textContent=c[1];b.onclick=function(){cur=c[0];[].forEach.call(tb.children,function(x){x.classList.remove("on")});b.classList.add("on");render()};tb.appendChild(b);
+ if(c[0]!=="all"&&c[0]!=="saved"){var o=document.createElement("option");o.value=c[0];o.textContent=c[1];fc.appendChild(o)}});
+document.getElementById("src").innerHTML=SOURCES.map(function(s){return '<a href="'+s[2]+'" target="_blank" rel="noopener">'+s[0]+'<small>'+s[1]+'</small></a>'}).join("");
+document.getElementById("q").oninput=render;document.getElementById("sort").onchange=render;
+document.getElementById("hideEnd").onclick=function(){hide=!hide;this.textContent="মেয়াদোত্তীর্ণ লুকান: "+(hide?"চালু":"বন্ধ");render()};
+document.getElementById("list").onclick=function(e){var s=e.target.getAttribute("data-s"),x=e.target.getAttribute("data-x");
+ if(s){if(saved[s])delete saved[s];else saved[s]=1;sv("bdj_saved",saved);render()}
+ if(x){mine=mine.filter(function(j){return j.id!==x});sv("bdj_mine",mine);render()}};
+document.getElementById("add").onclick=function(){var g=function(i){return document.getElementById(i).value.trim()};
+ if(!g("f_t")){return}
+ mine.unshift({id:"m"+Date.now(),t:g("f_t"),o:g("f_o"),c:g("f_c"),p:g("f_p"),pn:+g("f_pn")||0,s:g("f_s"),d:g("f_d"),l:g("f_l"),r:g("f_r"),n:Date.now()});
+ sv("bdj_mine",mine);["f_t","f_o","f_p","f_pn","f_s","f_d","f_l","f_r"].forEach(function(i){document.getElementById(i).value=""});render()};
+fetch("jobs.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){JOBS=d.jobs||[];
+ document.getElementById("upd").textContent="· সর্বশেষ আপডেট: "+new Date(d.updated).toLocaleString("bn-BD",{dateStyle:"medium",timeStyle:"short"});render()}).catch(function(){render()});
+</script>
+</body>
+</html>
